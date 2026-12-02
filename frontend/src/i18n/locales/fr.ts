@@ -3,6 +3,7 @@ export const fr = {
   common: {
     loading: 'chargement',
     online: 'en ligne',
+    edit: 'éditer',
   },
   nav: {
     label: 'Navigation principale',
@@ -81,7 +82,6 @@ export const fr = {
     demo: 'démo',
     read: 'lire',
     back: '← cd ~/projets',
-    edit: 'éditer',
     notTranslated: 'Ce projet n’est pas encore traduit dans cette langue.',
   },
   admin: {

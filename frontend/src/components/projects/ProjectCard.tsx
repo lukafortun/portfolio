@@ -1,8 +1,8 @@
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import type { ProjectListItem } from '../../api/projects'
-import { useAuth } from '../../auth/useAuth'
 import { formatDate, padIndex } from '../../lib/format'
+import { EditLink } from '../ui/EditLink'
 import styles from './ProjectCard.module.css'
 import { TagList } from './TagList'
 
@@ -16,7 +16,6 @@ type Props = {
 
 export function ProjectCard({ project, index, activeTag }: Props) {
   const { t } = useTranslation()
-  const { email } = useAuth()
   const { slug, title, summary, repoUrl, liveUrl, coverImage, createdAt } = project
 
   return (
@@ -48,11 +47,7 @@ export function ProjectCard({ project, index, activeTag }: Props) {
             {t('project.demo')} ↗
           </a>
         )}
-        {email && (
-          <Link to={`/admin?edit=${project.id}`} className={styles.link}>
-            {t('project.edit')}
-          </Link>
-        )}
+        <EditLink section="/admin" id={project.id} className={styles.aboveStretched} />
         <span className={styles.read} aria-hidden>{t('project.read')} →</span>
       </div>
     </article>
