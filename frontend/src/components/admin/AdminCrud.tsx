@@ -1,5 +1,6 @@
-import { Fragment, useState, type ReactNode } from 'react'
+import { Fragment, useEffect, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useSearchParams } from 'react-router'
 import { Alert } from '../ui/Alert'
 import { Card } from '../ui/Card'
 import { CommandTitle } from '../ui/CommandTitle'
@@ -78,6 +79,23 @@ export function AdminCrud<TItem extends { id: number }, TFull extends { id: numb
       setActionError((e as Error).message)
     }
   }
+
+  // "?edit=<id>" (e.g. the edit link on a project page) opens that item once the list is loaded.
+  const [searchParams, setSearchParams] = useSearchParams()
+  const editParam = searchParams.get('edit')
+  useEffect(() => {
+    if (!editParam || !items) return
+    const item = items.find((i) => i.id === Number(editParam))
+    setSearchParams(
+      (params) => {
+        params.delete('edit')
+        return params
+      },
+      { replace: true },
+    )
+    if (item) void edit(item)
+    // Only reacts to a new ?edit= value or the list arriving.
+  }, [editParam, items])
 
   const onSaved = async () => {
     setEditing(null)

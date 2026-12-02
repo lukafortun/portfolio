@@ -82,6 +82,7 @@ export const en: Translations = {
     demo: 'demo',
     read: 'read',
     back: '← cd ~/projects',
+    edit: 'edit',
     notTranslated: 'This project is not translated into English yet.',
   },
   admin: {

@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { Link, useParams } from 'react-router'
+import { useAuth } from '../auth/useAuth'
 import { Markdown } from '../components/projects/Markdown'
 import { TagList } from '../components/projects/TagList'
 import { Alert } from '../components/ui/Alert'
@@ -16,6 +17,7 @@ export function ProjectPage() {
   const language = useLanguage()
   const { slug = '' } = useParams()
   const { project, notFound, error } = useProject(slug)
+  const { email } = useAuth()
 
   if (notFound) return <NotFoundPage />
   if (error) return <Alert>{error}</Alert>
@@ -38,6 +40,11 @@ export function ProjectPage() {
           <a href={project.liveUrl} target="_blank" rel="noreferrer" className={styles.link}>
             {t('project.demo')} ↗
           </a>
+        )}
+        {email && (
+          <Link to={`/admin?edit=${project.id}`} className={styles.link}>
+            {t('project.edit')}
+          </Link>
         )}
       </div>
 
