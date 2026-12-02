@@ -20,5 +20,6 @@
 .dots i:first-child { background: var(--danger); border-color: var(--danger); }
 
 .title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.aside { margin-left: auto; }
 
 .body { padding: 24px; }

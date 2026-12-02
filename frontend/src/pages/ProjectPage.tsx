@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router'
 import { Markdown } from '../components/projects/Markdown'
 import { TagList } from '../components/projects/TagList'
 import { Alert } from '../components/ui/Alert'
+import { EditLink } from '../components/ui/EditLink'
 import { Loader } from '../components/ui/Loader'
 import { PageHeader } from '../components/ui/PageHeader'
 import { useProject } from '../hooks/useProject'
@@ -39,6 +40,7 @@ export function ProjectPage() {
             {t('project.demo')} ↗
           </a>
         )}
+        <EditLink section="/admin" id={project.id} />
       </div>
 
       <TagList tags={project.tags} className={styles.tags} />

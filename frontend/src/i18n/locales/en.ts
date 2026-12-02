@@ -4,6 +4,7 @@ export const en: Translations = {
   common: {
     loading: 'loading',
     online: 'online',
+    edit: 'edit',
   },
   nav: {
     label: 'Main navigation',

@@ -81,6 +81,9 @@
 }
 .link:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 
+/* Edit button: like .link, above the stretched link. */
+.aboveStretched { position: relative; z-index: 1; }
+
 .read {
   margin-left: auto;
   font-family: var(--font-mono);

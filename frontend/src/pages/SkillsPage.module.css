@@ -9,6 +9,9 @@
 
 .card { height: 100%; }
 
+/* Compact, to fit in the card's title bar. */
+.edit { padding: 0 8px; font-size: 0.75rem; }
+
 .description {
   margin-bottom: 18px;
   color: var(--muted);

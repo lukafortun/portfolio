@@ -3,6 +3,7 @@ export const fr = {
   common: {
     loading: 'chargement',
     online: 'en ligne',
+    edit: 'éditer',
   },
   nav: {
     label: 'Navigation principale',

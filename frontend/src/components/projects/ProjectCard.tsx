@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import type { ProjectListItem } from '../../api/projects'
 import { formatDate, padIndex } from '../../lib/format'
+import { EditLink } from '../ui/EditLink'
 import styles from './ProjectCard.module.css'
 import { TagList } from './TagList'
 
@@ -46,6 +47,7 @@ export function ProjectCard({ project, index, activeTag }: Props) {
             {t('project.demo')} ↗
           </a>
         )}
+        <EditLink section="/admin" id={project.id} className={styles.aboveStretched} />
         <span className={styles.read} aria-hidden>{t('project.read')} →</span>
       </div>
     </article>

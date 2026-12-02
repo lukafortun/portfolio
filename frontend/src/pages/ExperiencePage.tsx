@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { tagsApi } from '../api/projects'
 import { TagList } from '../components/projects/TagList'
 import { Alert } from '../components/ui/Alert'
+import { EditLink } from '../components/ui/EditLink'
 import { EmptyState } from '../components/ui/EmptyState'
 import { Loader } from '../components/ui/Loader'
 import { PageHeader } from '../components/ui/PageHeader'
@@ -43,6 +44,7 @@ export function ExperiencePage() {
                 ) : (
                   <span className={styles.present}>{t('experience.present')}</span>
                 )}
+                <EditLink section="/admin/experience" id={xp.id} className={styles.edit} />
               </p>
 
               <h2 className={styles.role}>{l(xp.role)}</h2>
