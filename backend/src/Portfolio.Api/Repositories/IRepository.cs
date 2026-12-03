@@ -10,6 +10,9 @@ public interface IRepository<T> where T : class
     /// <summary>Read-only (not tracked): changes to these objects are not saved.</summary>
     Task<List<T>> GetAllAsync(CancellationToken ct = default);
 
+    /// <summary>Tracked: change them, then call <see cref="SaveChangesAsync"/>.</summary>
+    Task<List<T>> GetAllTrackedAsync(CancellationToken ct = default);
+
     /// <summary>Tracked: change it, then call <see cref="SaveChangesAsync"/>.</summary>
     Task<T?> GetByIdAsync(int id, CancellationToken ct = default);
 

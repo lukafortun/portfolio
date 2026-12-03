@@ -64,4 +64,6 @@ export const projectsApi = {
   update: (id: number, input: ProjectInput) =>
     request<Project>(`/projects/${id}`, { method: 'PUT', body: JSON.stringify(input) }),
   remove: (id: number) => request<void>(`/projects/${id}`, { method: 'DELETE' }),
+  /** Every id, in the new display order */
+  reorder: (ids: number[]) => request<void>('/projects/order', { method: 'PUT', body: JSON.stringify({ ids }) }),
 }

@@ -14,6 +14,9 @@ public class Project
     public string? CoverImage { get; set; }
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
+    /// <summary>Display order, ascending, set by drag and drop in the admin. New projects go first.</summary>
+    public int SortOrder { get; set; }
+
     /// <summary>Technologies / topics ("react", "docker"), through the ProjectTags join table.</summary>
     public List<Tag> Tags { get; set; } = [];
 

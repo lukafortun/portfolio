@@ -27,6 +27,14 @@ public class SkillsController(ISkillService skillService) : ControllerBase
     public async Task<ActionResult<SkillGroupDto>> Update(int id, SkillGroupRequest request, CancellationToken ct) =>
         await skillService.UpdateAsync(id, request, ct) is { } group ? Ok(group) : NotFound();
 
+    [HttpPut("order")]
+    [Authorize(Policy = AuthSetup.AdminPolicy)]
+    public async Task<IActionResult> Reorder(OrderRequest request, CancellationToken ct)
+    {
+        await skillService.ReorderAsync(request.Ids, ct);
+        return NoContent();
+    }
+
     [HttpDelete("{id:int}")]
     [Authorize(Policy = AuthSetup.AdminPolicy)]
     public async Task<IActionResult> Delete(int id, CancellationToken ct) =>

@@ -1,3 +1,4 @@
+using Portfolio.Api.Common;
 using Portfolio.Api.DTOs;
 using Portfolio.Api.Mappings;
 using Portfolio.Api.Repositories;
@@ -24,6 +25,8 @@ public class ProjectService(IProjectRepository repository, ITagService tagServic
     public async Task<ProjectDto> CreateAsync(ProjectRequest request, CancellationToken ct = default)
     {
         var project = request.ToEntity();
+        // First in the list: a new project is usually the one to show off.
+        project.SortOrder = (await repository.GetMinSortOrderAsync(ct) ?? 1) - 1;
         await tagService.SyncAsync(project.Tags, request.Tags, ct);
         await repository.AddAsync(project, ct);
         await repository.SaveChangesAsync(ct);
@@ -41,6 +44,13 @@ public class ProjectService(IProjectRepository repository, ITagService tagServic
         // A tag removed from the last thing using it is deleted.
         await tagService.RemoveUnusedAsync(ct);
         return project.ToDto();
+    }
+
+    public async Task ReorderAsync(IReadOnlyList<int> ids, CancellationToken ct = default)
+    {
+        var projects = await repository.GetAllForOrderAsync(ct);
+        Ordering.Apply(projects, ids, p => p.Id, p => p.SortOrder, (p, order) => p.SortOrder = order);
+        await repository.SaveChangesAsync(ct);
     }
 
     public async Task<bool> DeleteAsync(int id, CancellationToken ct = default)

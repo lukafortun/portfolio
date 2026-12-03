@@ -42,6 +42,14 @@ public class ProjectsController(IProjectService projectService) : ControllerBase
         return await projectService.UpdateAsync(id, request, ct) is { } project ? Ok(project) : NotFound();
     }
 
+    [HttpPut("order")]
+    [Authorize(Policy = AuthSetup.AdminPolicy)]
+    public async Task<IActionResult> Reorder(OrderRequest request, CancellationToken ct)
+    {
+        await projectService.ReorderAsync(request.Ids, ct);
+        return NoContent();
+    }
+
     [HttpDelete("{id:int}")]
     [Authorize(Policy = AuthSetup.AdminPolicy)]
     public async Task<IActionResult> Delete(int id, CancellationToken ct) =>

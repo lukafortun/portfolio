@@ -5,6 +5,11 @@ export const fr = {
     online: 'en ligne',
     edit: 'éditer',
   },
+  image: {
+    open: 'Agrandir l’image',
+    close: 'Fermer',
+    original: 'ouvrir l’original',
+  },
   nav: {
     label: 'Navigation principale',
     projects: 'projets',
@@ -100,6 +105,8 @@ export const fr = {
     edit: 'edit',
     remove: 'rm',
     removeLabel: 'Supprimer {{title}}',
+    move: 'Déplacer {{title}} (glisser, ou flèches haut/bas)',
+    reorderHint: 'glisse ⠿ pour choisir l’ordre d’affichage sur le site',
     resize: 'Redimensionner les colonnes (flèches gauche/droite, double-clic pour réinitialiser)',
     saved: 'enregistré ✓',
     projects: {
@@ -112,7 +119,7 @@ export const fr = {
       new: 'nouveau-groupe',
       list: 'ls -l competences',
       empty: 'aucun groupe, crée le premier avec le formulaire',
-      columns: { title: 'groupe', meta: 'ordre' },
+      columns: { title: 'groupe', meta: 'contenu' },
     },
     experience: {
       new: 'nouvelle-etape',
@@ -160,8 +167,6 @@ export const fr = {
     removeLink: 'Retirer ce lien',
     groupName: 'nom',
     groupNameHint: 'Affiché comme un dossier : ~/skills/<nom>',
-    sortOrder: 'ordre',
-    sortOrderHint: 'Les groupes sont triés par ordre croissant',
     description: 'description',
     skills: 'compétences',
     skillsHint: 'Séparées par des virgules ou des retours à la ligne',

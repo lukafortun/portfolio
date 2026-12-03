@@ -23,12 +23,11 @@ public static class ContentMappings
 
     // ---------- Skills ----------
 
-    public static SkillGroupDto ToDto(this SkillGroup g) => new(g.Id, g.Name, g.SortOrder, g.Description, g.Skills);
+    public static SkillGroupDto ToDto(this SkillGroup g) => new(g.Id, g.Name, g.Description, g.Skills);
 
     public static void ApplyTo(this SkillGroupRequest r, SkillGroup g)
     {
         g.Name = r.Name.Trim();
-        g.SortOrder = r.SortOrder;
         g.Description = Clean(r.Description);
         g.Skills = CleanList(r.Skills);
     }

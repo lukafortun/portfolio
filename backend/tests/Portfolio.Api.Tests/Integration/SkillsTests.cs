@@ -6,19 +6,17 @@ namespace Portfolio.Api.Tests.Integration;
 
 public class SkillsTests(ApiFactory factory) : IClassFixture<ApiFactory>
 {
-    private static SkillGroupRequest Valid(string name = "mobile", int sortOrder = 5) => new(
+    private static SkillGroupRequest Valid(string name = "mobile") => new(
         name,
-        sortOrder,
         new() { ["fr"] = "Applications mobiles", ["en"] = "Mobile apps" },
         ["Kotlin", " Swift ", "Kotlin"]);
 
     [Fact]
-    public async Task List_is_public_and_sorted()
+    public async Task List_is_public()
     {
         var groups = await factory.CreateAnonymousClient().GetFromJsonAsync<List<SkillGroupDto>>("/api/skills");
 
         Assert.NotEmpty(groups!); // seeded
-        Assert.Equal(groups!.OrderBy(g => g.SortOrder).Select(g => g.Id), groups.Select(g => g.Id));
     }
 
     [Fact]
@@ -34,7 +32,6 @@ public class SkillsTests(ApiFactory factory) : IClassFixture<ApiFactory>
         { "empty name", Valid() with { Name = "" } },
         { "empty skill", Valid() with { Skills = ["React", " "] } },
         { "skill too long", Valid() with { Skills = [new string('a', 51)] } },
-        { "negative order", Valid() with { SortOrder = -1 } },
     };
 
     [Theory]
@@ -52,21 +49,44 @@ public class SkillsTests(ApiFactory factory) : IClassFixture<ApiFactory>
         var admin = factory.CreateUserClient();
         var anonymous = factory.CreateAnonymousClient();
 
-        // Create: skills are trimmed and deduplicated; sortOrder 5 puts it first
+        // Create: skills are trimmed and deduplicated; a new group goes last
         var created = await admin.PostAsJsonAsync("/api/skills", Valid());
         Assert.Equal(HttpStatusCode.Created, created.StatusCode);
         var group = await created.Content.ReadFromJsonAsync<SkillGroupDto>();
         Assert.Equal(["Kotlin", "Swift"], group!.Skills);
         var list = await anonymous.GetFromJsonAsync<List<SkillGroupDto>>("/api/skills");
-        Assert.Equal(group.Id, list![0].Id);
+        Assert.Equal(group.Id, list![^1].Id);
 
-        // Update
-        (await admin.PutAsJsonAsync($"/api/skills/{group.Id}", Valid("mobile-dev", 999))).EnsureSuccessStatusCode();
+        // Update: keeps its place
+        (await admin.PutAsJsonAsync($"/api/skills/{group.Id}", Valid("mobile-dev"))).EnsureSuccessStatusCode();
         list = await anonymous.GetFromJsonAsync<List<SkillGroupDto>>("/api/skills");
         Assert.Equal("mobile-dev", list![^1].Name);
 
         // Delete
         Assert.Equal(HttpStatusCode.NoContent, (await admin.DeleteAsync($"/api/skills/{group.Id}")).StatusCode);
         Assert.Equal(HttpStatusCode.NotFound, (await admin.DeleteAsync($"/api/skills/{group.Id}")).StatusCode);
+    }
+
+    [Fact]
+    public async Task Admin_can_reorder_the_groups()
+    {
+        var admin = factory.CreateUserClient();
+        var anonymous = factory.CreateAnonymousClient();
+        var ids = (await anonymous.GetFromJsonAsync<List<SkillGroupDto>>("/api/skills"))!.Select(g => g.Id).ToList();
+
+        Assert.Equal(HttpStatusCode.Unauthorized,
+            (await anonymous.PutAsJsonAsync("/api/skills/order", new OrderRequest([]))).StatusCode);
+
+        // Reversed; an unknown id is ignored
+        var reversed = Enumerable.Reverse(ids).ToList();
+        var response = await admin.PutAsJsonAsync("/api/skills/order", new OrderRequest([.. reversed, 999_999]));
+        Assert.Equal(HttpStatusCode.NoContent, response.StatusCode);
+        var list = await anonymous.GetFromJsonAsync<List<SkillGroupDto>>("/api/skills");
+        Assert.Equal(reversed, list!.Select(g => g.Id));
+
+        // Only the last one moved to the top: the others keep their order after it
+        (await admin.PutAsJsonAsync("/api/skills/order", new OrderRequest([ids[^1]]))).EnsureSuccessStatusCode();
+        list = await anonymous.GetFromJsonAsync<List<SkillGroupDto>>("/api/skills");
+        Assert.Equal([ids[^1], .. reversed.Where(id => id != ids[^1])], list!.Select(g => g.Id));
     }
 }
