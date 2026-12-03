@@ -6,6 +6,7 @@ import { Alert } from '../components/ui/Alert'
 import { EditLink } from '../components/ui/EditLink'
 import { Loader } from '../components/ui/Loader'
 import { PageHeader } from '../components/ui/PageHeader'
+import { ZoomableImage } from '../components/ui/ZoomableImage'
 import { useProject } from '../hooks/useProject'
 import { useLanguage } from '../i18n/useLanguage'
 import { formatDate } from '../lib/format'
@@ -45,7 +46,9 @@ export function ProjectPage() {
 
       <TagList tags={project.tags} className={styles.tags} />
 
-      {project.coverImage && <img src={project.coverImage} alt="" className={styles.cover} />}
+      {project.coverImage && (
+        <ZoomableImage src={project.coverImage} alt="" className={styles.cover} triggerClassName={styles.coverTrigger} />
+      )}
 
       {project.language !== language && <p className={styles.notice}>{t('project.notTranslated')}</p>}
 

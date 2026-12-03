@@ -1,0 +1,81 @@
+/* Invisible wrapper: only adds the zoom cursor and the keyboard focus. */
+.trigger {
+  display: block;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: zoom-in;
+}
+.trigger:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* Full viewport: clicking anywhere outside the image closes it. */
+.dialog {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  animation: fade-in 0.15s ease-out;
+}
+.dialog::backdrop { background: rgb(0 0 0 / 0.85); }
+
+.figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 100%;
+  margin: 0;
+  padding: 56px 24px 24px;
+}
+
+.full {
+  max-width: 100%;
+  max-height: calc(100dvh - 120px);
+  object-fit: contain;
+  animation: zoom-in 0.15s ease-out;
+}
+
+.original {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: rgb(255 255 255 / 0.7);
+  text-decoration: none;
+}
+.original:hover { color: #fff; text-decoration: underline; }
+
+.close {
+  position: fixed;
+  top: 14px;
+  right: 18px;
+  z-index: 1;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 0.4);
+  background: rgb(0 0 0 / 0.4);
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  line-height: 1;
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.12s, border-color 0.12s, color 0.12s;
+}
+.close:hover,
+.close:focus-visible { background: var(--accent); border-color: var(--accent); color: var(--on-accent); outline: none; }
+
+/* No page scrolling behind the open image. */
+:global(html:has(dialog[open])) { overflow: hidden; }
+
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes zoom-in { from { transform: scale(0.96); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .dialog, .full { animation: none; }
+}

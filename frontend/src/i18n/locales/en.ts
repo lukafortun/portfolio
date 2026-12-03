@@ -6,6 +6,11 @@ export const en: Translations = {
     online: 'online',
     edit: 'edit',
   },
+  image: {
+    open: 'Enlarge image',
+    close: 'Close',
+    original: 'open original',
+  },
   nav: {
     label: 'Main navigation',
     projects: 'projects',

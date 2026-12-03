@@ -5,6 +5,11 @@ export const fr = {
     online: 'en ligne',
     edit: 'éditer',
   },
+  image: {
+    open: 'Agrandir l’image',
+    close: 'Fermer',
+    original: 'ouvrir l’original',
+  },
   nav: {
     label: 'Navigation principale',
     projects: 'projets',
