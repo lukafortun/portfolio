@@ -49,7 +49,31 @@
 }
 .badgeOn { border-style: solid; border-color: var(--accent); color: var(--accent); opacity: 1; }
 
+/* Sortable list: one more column for the ⠿ handle. */
+.sortable .row { grid-template-columns: auto 3ch minmax(0, 1fr) auto auto; }
+
+.handle {
+  padding: 0 2px;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1;
+  color: var(--muted);
+  cursor: grab;
+  touch-action: none;
+}
+.handle:hover { color: var(--accent); }
+.handle:active { cursor: grabbing; }
+.handle:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; color: var(--accent); }
+
+.dragging { opacity: 0.4; }
+/* Drop position: a line above or below the hovered row. */
+.list .dropBefore { box-shadow: inset 0 2px 0 var(--accent); }
+.list .dropAfter { box-shadow: inset 0 -2px 0 var(--accent); }
+
 @media (max-width: 520px) {
   .row { grid-template-columns: 3ch minmax(0, 1fr) auto; }
+  .sortable .row { grid-template-columns: auto 3ch minmax(0, 1fr) auto; }
   .meta { display: none; }
 }

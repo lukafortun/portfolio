@@ -20,6 +20,7 @@ export function AdminProjectsPage() {
       // The list has no Markdown content: load the full project before editing it.
       load={(item) => projectsApi.get(item.id)}
       remove={projectsApi.remove}
+      reorder={projectsApi.reorder}
       itemLabel={(p) => p.title}
       windowTitle={(p) => (p ? t('admin.editWindow', { title: p.title }) : t('admin.projects.new'))}
       listCommand={t('admin.projects.list')}

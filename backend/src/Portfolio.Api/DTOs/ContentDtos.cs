@@ -32,13 +32,11 @@ public record ProfileRequest(
 public record SkillGroupDto(
     int Id,
     string Name,
-    int SortOrder,
     IReadOnlyDictionary<string, string> Description,
     IReadOnlyList<string> Skills);
 
 public record SkillGroupRequest(
     [Required, StringLength(50)] string Name,
-    [Range(0, 1000)] int SortOrder,
     [LocalizedText(300, Required = false)] Dictionary<string, string?>? Description,
     [Required, MaxLength(50)] List<string> Skills) : IValidatableObject
 {

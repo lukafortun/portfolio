@@ -22,6 +22,8 @@ type ListProps<TItem> = {
   selectedId: number | undefined
   onEdit: (item: TItem) => void
   onDelete: (item: TItem) => void
+  /** Only when the list can be reordered: moves the item at index `from` to index `to`. */
+  onMove?: (from: number, to: number) => void
 }
 
 type Props<TItem extends { id: number }, TFull extends { id: number }> = {
@@ -36,6 +38,8 @@ type Props<TItem extends { id: number }, TFull extends { id: number }> = {
    */
   load?: (item: TItem) => Promise<TFull>
   remove: (id: number) => Promise<unknown>
+  /** Saves a new display order (every id, in order). Without it, the list can't be reordered. */
+  reorder?: (ids: number[]) => Promise<unknown>
   /** Name shown in the delete confirmation */
   itemLabel: (item: TItem) => string
   /** Title bar of the form window */
@@ -57,6 +61,7 @@ export function AdminCrud<TItem extends { id: number }, TFull extends { id: numb
   reload,
   load,
   remove,
+  reorder,
   itemLabel,
   windowTitle,
   listCommand,
@@ -103,6 +108,26 @@ export function AdminCrud<TItem extends { id: number }, TFull extends { id: numb
     await reload()
   }
 
+  // Order shown while a move is being saved, so the list doesn't jump back.
+  const [moved, setMoved] = useState<TItem[] | null>(null)
+  const shown = moved ?? items
+
+  const onMove = async (from: number, to: number) => {
+    if (!reorder || !shown || from === to || to < 0 || to >= shown.length) return
+    const next = [...shown]
+    next.splice(to, 0, ...next.splice(from, 1))
+    setMoved(next)
+    try {
+      setActionError(null)
+      await reorder(next.map((i) => i.id))
+      await reload()
+    } catch (e) {
+      setActionError((e as Error).message)
+    } finally {
+      setMoved(null)
+    }
+  }
+
   const onDelete = async (item: TItem) => {
     if (!confirm(t('admin.confirmDelete', { title: itemLabel(item) }))) return
     try {
@@ -129,17 +154,18 @@ export function AdminCrud<TItem extends { id: number }, TFull extends { id: numb
       right={
         <section className={styles.listSection}>
           <CommandTitle aside={<span className={styles.count}>{items?.length ?? 0}</span>}>{listCommand}</CommandTitle>
+          {reorder && shown && shown.length > 1 && <p className={styles.hint}>{t('admin.reorderHint')}</p>}
 
           {actionError && <Alert>{actionError}</Alert>}
 
           {error ? (
             <Alert>{error}</Alert>
-          ) : !items ? (
+          ) : !shown ? (
             <Loader />
-          ) : items.length === 0 ? (
+          ) : shown.length === 0 ? (
             <EmptyState>{empty}</EmptyState>
           ) : (
-            renderList({ items, selectedId: editing?.id, onEdit: edit, onDelete })
+            renderList({ items: shown, selectedId: editing?.id, onEdit: edit, onDelete, onMove: reorder && onMove })
           )}
         </section>
       }

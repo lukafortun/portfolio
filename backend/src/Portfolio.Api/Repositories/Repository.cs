@@ -15,6 +15,8 @@ public class Repository<T>(AppDbContext db) : IRepository<T> where T : class
 
     public virtual Task<List<T>> GetAllAsync(CancellationToken ct = default) => Set.AsNoTracking().ToListAsync(ct);
 
+    public Task<List<T>> GetAllTrackedAsync(CancellationToken ct = default) => Set.ToListAsync(ct);
+
     public virtual async Task<T?> GetByIdAsync(int id, CancellationToken ct = default) => await Set.FindAsync([id], ct);
 
     public void Add(T entity) => Set.Add(entity);

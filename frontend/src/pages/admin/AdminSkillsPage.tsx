@@ -16,6 +16,7 @@ export function AdminSkillsPage() {
       error={error}
       reload={reload}
       remove={skillsApi.remove}
+      reorder={skillsApi.reorder}
       itemLabel={(g) => g.name}
       windowTitle={(g) => (g ? t('admin.editWindow', { title: g.name }) : t('admin.skills.new'))}
       listCommand={t('admin.skills.list')}
@@ -37,7 +38,7 @@ export function AdminSkillsPage() {
           columns={t('admin.skills.columns', { returnObjects: true })}
           title={(g) => `${g.name}/`}
           badges={(g) => [{ label: String(g.skills.length), on: true }]}
-          meta={(g) => g.sortOrder}
+          meta={(g) => g.skills.slice(0, 3).join(', ') + (g.skills.length > 3 ? ', …' : '')}
         />
       )}
     />

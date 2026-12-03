@@ -14,3 +14,5 @@
   color: var(--accent);
   font-size: 0.75rem;
 }
+
+.hint { margin: 0; font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); }

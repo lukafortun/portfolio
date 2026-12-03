@@ -18,7 +18,8 @@ public class ProjectRepository(AppDbContext db) : IProjectRepository
     public Task<List<Project>> GetAllAsync(CancellationToken ct = default) =>
         WithDetails()
             .AsNoTracking()
-            .OrderByDescending(p => p.CreatedAt)
+            .OrderBy(p => p.SortOrder)
+            .ThenByDescending(p => p.CreatedAt)
             .ToListAsync(ct);
 
     public Task<Project?> GetByIdAsync(int id, CancellationToken ct = default) =>
@@ -31,6 +32,11 @@ public class ProjectRepository(AppDbContext db) : IProjectRepository
 
     public Task<bool> SlugExistsAsync(string slug, int? exceptId = null, CancellationToken ct = default) =>
         db.Projects.AnyAsync(p => p.Slug == slug && p.Id != exceptId, ct);
+
+    public Task<List<Project>> GetAllForOrderAsync(CancellationToken ct = default) => db.Projects.ToListAsync(ct);
+
+    public Task<int?> GetMinSortOrderAsync(CancellationToken ct = default) =>
+        db.Projects.MinAsync(p => (int?)p.SortOrder, ct);
 
     public async Task AddAsync(Project project, CancellationToken ct = default) =>
         await db.Projects.AddAsync(project, ct);

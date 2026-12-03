@@ -1,3 +1,4 @@
+using Portfolio.Api.Common;
 using Portfolio.Api.DTOs;
 using Portfolio.Api.Entities;
 using Portfolio.Api.Mappings;
@@ -19,7 +20,9 @@ public class SkillService(IRepository<SkillGroup> repository) : ISkillService
 
     public async Task<SkillGroupDto> CreateAsync(SkillGroupRequest request, CancellationToken ct = default)
     {
-        var group = new SkillGroup();
+        // Last in the list.
+        var groups = await repository.GetAllAsync(ct);
+        var group = new SkillGroup { SortOrder = groups.Count == 0 ? 0 : groups.Max(g => g.SortOrder) + 1 };
         request.ApplyTo(group);
         repository.Add(group);
         await repository.SaveChangesAsync(ct);
@@ -34,6 +37,13 @@ public class SkillService(IRepository<SkillGroup> repository) : ISkillService
         request.ApplyTo(group);
         await repository.SaveChangesAsync(ct);
         return group.ToDto();
+    }
+
+    public async Task ReorderAsync(IReadOnlyList<int> ids, CancellationToken ct = default)
+    {
+        var groups = await repository.GetAllTrackedAsync(ct);
+        Ordering.Apply(groups, ids, g => g.Id, g => g.SortOrder, (g, order) => g.SortOrder = order);
+        await repository.SaveChangesAsync(ct);
     }
 
     public async Task<bool> DeleteAsync(int id, CancellationToken ct = default)

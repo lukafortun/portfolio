@@ -21,6 +21,9 @@ public interface IProjectService
     /// <returns>null if the project does not exist.</returns>
     Task<ProjectDto?> UpdateAsync(int id, ProjectRequest request, CancellationToken ct = default);
 
+    /// <summary>Sets the display order of the list (see <see cref="Common.Ordering"/>).</summary>
+    Task ReorderAsync(IReadOnlyList<int> ids, CancellationToken ct = default);
+
     /// <returns>false if the project does not exist.</returns>
     Task<bool> DeleteAsync(int id, CancellationToken ct = default);
 }

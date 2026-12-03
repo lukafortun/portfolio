@@ -14,7 +14,6 @@ type Props = {
 function readInput(form: FormData): SkillGroupInput {
   return {
     name: readText(form, 'name'),
-    sortOrder: Number(readText(form, 'sortOrder')) || 0,
     description: readLocalized(form, 'description'),
     skills: readList(form, 'skills'),
   }
@@ -31,9 +30,6 @@ export function SkillGroupForm({ group, onSubmit, onCancel }: Props) {
     >
       <Field label={t('form.groupName')} hint={t('form.groupNameHint')}>
         <input name="name" defaultValue={group?.name} required maxLength={50} placeholder="frontend" />
-      </Field>
-      <Field label={t('form.sortOrder')} hint={t('form.sortOrderHint')}>
-        <input name="sortOrder" type="number" min={0} max={1000} step={1} defaultValue={group?.sortOrder ?? 100} />
       </Field>
       <LocalizedField
         name="description"

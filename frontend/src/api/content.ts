@@ -32,8 +32,6 @@ export type SkillGroup = {
   id: number
   /** Shown as a folder name, e.g. "frontend" */
   name: string
-  /** Display order, ascending */
-  sortOrder: number
   description: Localized
   skills: string[]
 }
@@ -46,6 +44,8 @@ export const skillsApi = {
   update: (id: number, input: SkillGroupInput) =>
     request<SkillGroup>(`/skills/${id}`, { method: 'PUT', body: JSON.stringify(input) }),
   remove: (id: number) => request<void>(`/skills/${id}`, { method: 'DELETE' }),
+  /** Every id, in the new display order */
+  reorder: (ids: number[]) => request<void>('/skills/order', { method: 'PUT', body: JSON.stringify({ ids }) }),
 }
 
 // ---------- Experience ----------

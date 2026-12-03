@@ -178,6 +178,27 @@ public class ProjectsTests(ApiFactory factory) : IClassFixture<ApiFactory>
     }
 
     /// <summary>Reads the Tags table directly: the API never exposes tag rows.</summary>
+    [Fact]
+    public async Task New_projects_go_first_and_admin_can_reorder()
+    {
+        var admin = factory.CreateUserClient();
+        var anonymous = factory.CreateAnonymousClient();
+
+        var first = await (await admin.PostAsJsonAsync("/api/projects", ValidInput("order-a"))).Content.ReadFromJsonAsync<ProjectDto>();
+        var second = await (await admin.PostAsJsonAsync("/api/projects", ValidInput("order-b"))).Content.ReadFromJsonAsync<ProjectDto>();
+        var ids = (await anonymous.GetFromJsonAsync<List<ProjectListItemDto>>("/api/projects"))!.Select(p => p.Id).ToList();
+        Assert.Equal([second!.Id, first!.Id], ids.Take(2));
+
+        Assert.Equal(HttpStatusCode.Unauthorized,
+            (await anonymous.PutAsJsonAsync("/api/projects/order", new OrderRequest(ids))).StatusCode);
+
+        var reversed = Enumerable.Reverse(ids).ToList();
+        Assert.Equal(HttpStatusCode.NoContent,
+            (await admin.PutAsJsonAsync("/api/projects/order", new OrderRequest(reversed))).StatusCode);
+        var list = await anonymous.GetFromJsonAsync<List<ProjectListItemDto>>("/api/projects");
+        Assert.Equal(reversed, list!.Select(p => p.Id));
+    }
+
     private async Task<int> CountTagsAsync(string name)
     {
         using var scope = factory.Services.CreateScope();

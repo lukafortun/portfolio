@@ -106,6 +106,8 @@ export const en: Translations = {
     edit: 'edit',
     remove: 'rm',
     removeLabel: 'Delete {{title}}',
+    move: 'Move {{title}} (drag, or up/down arrows)',
+    reorderHint: 'drag ⠿ to choose the display order on the site',
     resize: 'Resize columns (left/right arrows, double-click to reset)',
     saved: 'saved ✓',
     projects: {
@@ -118,7 +120,7 @@ export const en: Translations = {
       new: 'new-group',
       list: 'ls -l skills',
       empty: 'no groups yet, create the first one with the form',
-      columns: { title: 'group', meta: 'order' },
+      columns: { title: 'group', meta: 'contents' },
     },
     experience: {
       new: 'new-entry',
@@ -166,8 +168,6 @@ export const en: Translations = {
     removeLink: 'Remove this link',
     groupName: 'name',
     groupNameHint: 'Shown as a folder: ~/skills/<name>',
-    sortOrder: 'order',
-    sortOrderHint: 'Groups are sorted by ascending order',
     description: 'description',
     skills: 'skills',
     skillsHint: 'Separated by commas or line breaks',
